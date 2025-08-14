@@ -6,3 +6,7 @@ export async function getGreeting() {
   const res = await request.get(`${rootURL}/greeting`)
   return res.body.greeting as string
 }
+
+export async function getCats () {
+  const res = await request.get()
+}

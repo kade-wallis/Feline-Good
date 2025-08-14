@@ -1,4 +1,25 @@
 import { Outlet } from 'react-router'
+import { useQuery } from '@tanstack/react-query'
+import { getCats } from '../apiClient'
+
+const Home = () => {
+  const {
+    data: cats,
+    isError,
+    isPending,
+  } = useQuery({ queryKey: ['cats'], queryFn: getCats })
+
+  if (isPending) return <p>Loading cats...</p>
+
+  if (isError) return <p>Error loading cats</p>
+  
+  return (
+    <>
+    <div>grid</div>
+    {/* cat.map cat Cat {cats.name} */}
+    </>
+  )
+}
 
 function App() {
   return (
