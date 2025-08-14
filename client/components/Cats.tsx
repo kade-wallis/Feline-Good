@@ -20,11 +20,12 @@ export default function Cats() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold underline">Cats</h1>
+      <h1 className="title">Cats</h1>
       <ul>
-        {cats?.map((cat) => (
-          <li key={cat.id}>
-            <p>{cat.breeds[0]?.name}</p>
+        {cats.map((cat) => (
+          <li key={String(cat.id)}>
+            {/* <p>{cat.breeds[0]?.name}</p> */}
+            <p>ID: {String(cat.id)}</p>
           </li>
         ))}
       </ul>
