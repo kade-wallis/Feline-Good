@@ -33,6 +33,7 @@ export default function Cats() {
             <p> ID: {cat.id}</p>
             <p> Breed: {cat.breeds[0]?.name}</p>
             <p> Weight: {cat.breeds[0]?.weight.metric} kg</p>
+
           </li>
         ))} 
         <button></button>
