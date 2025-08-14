@@ -20,13 +20,23 @@ export default function Cats() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold underline">Cats</h1>
-      <ul>
+      <ul className="list">
+        <div className="cat-info"> 
+          {/* {
+          // constructor(parameters) {
+            
+          // }
+        } */}
         {cats?.map((cat) => (
-          <li key={cat.id}>
-            <p>{cat.breeds[0]?.name}</p>
+          <li className="cat-box" key={cat.id}>
+            <img className="cat-image-small" src={`https://cdn2.thecatapi.com/images/${cat.breeds[0]?.reference_image_id}.jpg`} alt='cat' />
+            <p> ID: {cat.id}</p>
+            <p> Breed: {cat.breeds[0]?.name}</p>
+            <p> Weight: {cat.breeds[0]?.weight.metric} kg</p>
           </li>
-        ))}
+        ))} 
+        <button></button>
+        </div>
       </ul>
     </>
   )

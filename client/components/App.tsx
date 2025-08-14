@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
-import { getCats } from '../apiClient'
+// import { Outlet } from 'react-router'
+// import { useQuery } from '@tanstack/react-query'
+// import { getAllCats } from '../apiClient'
 import Cats from './Cats'
 
 // const Home = () => {
@@ -25,8 +25,8 @@ import Cats from './Cats'
 function App() {
   return (
     <>
-    <div>
-      <h1>App Header</h1>
+    <div className="page">
+      <h1 className="title">Feline at Home</h1>
       <Cats />
     </div>
     </>

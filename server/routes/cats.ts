@@ -5,13 +5,13 @@ import 'dotenv/config'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
-  console.log('x-api-key:', process.env.CATSDB_API_TOKEN)
+  console.log('this is working')
   try {
     const response = await request
     .get('https://api.thecatapi.com/v1/images/search?size=med&mime_types=jpg&format=json&has_breeds=true&order=RANDOM&page=0&limit=10')
     .set('x-api-key', `${process.env.CATSDB_API_TOKEN}`)
 
-    res.json(response.body.results)
+    res.json(response.body)
   } catch (err) {
     if (err instanceof Error) {
       res.status(500).send((err as Error).message)
