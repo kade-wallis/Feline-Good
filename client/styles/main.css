@@ -1,3 +1,210 @@
+/*
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+*/
+
+/* ====== Common ====== */
+/* Import the Pacifico font from Google Fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');  not used, funny looking?*/
+
+/* fill entire background if needed */
+.background {
+  margin: 0 auto;
+  padding: 24px 16px;
+  background: #dee1f1;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #dee1f1;
+}
+
+.title {  
+  font-family: sans-serif Verdana; 
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 8px 0 28px;
+  color: #242636;
+}
+.cats-name-big {  
+  font-family: sans-serif Verdana; 
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 8px 0 28px;
+  color: #242636;
+}
+
+/* button set as class not global, */
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  background: linear-gradient(135deg, #5f85b2, #4a6fa5);
+  cursor: pointer;
+  font-weight: 600;
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 200ms ease;
+}
+.button:hover {
+  background: linear-gradient(135deg, #4a6fa5, #3c5b88); 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+  transform: translateY(-2px); 
+}
+.button:active {
+  transform: translateY(0); 
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== PAGE 1: Home list ====== */
+/* used for alignment, used with div tag, see page 1 example below*/
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+/* 2 columns: left = image+name stacked, right = buttons, used with section tag, see page 1 example below*/
+.cat-box {
+  background: #ffffff;
+  /* border: 1px solid #f2b179; */
+  padding: 18px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+  
+/* cat image small + name in one column, used with div tag, see page 1 example below */
+.cat-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.cat-image-small {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.cats-name-small {
+  font-weight: 800;
+  font-size: 18px;
+  margin-top: 8px;
+  text-align: center;
+  color: #242636; 
+}
+
+/* buttons layout - used with div tag, see page 1 example below */
+.cat-buttons-layout-page-1 {
+  display: grid;
+  gap: 10px;
+}
+
+/* ====== PAGE 2: Cat details ====== */
+/* */
+.cat-details-page {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.cat-details-image {
+  width: min(560px, 100%);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.cat-details-box {
+  width: min(560px, 100%);
+  background: #ffffff;
+  /* border: 1px solid #f2b179; */
+  padding: 16px;
+  margin-top: 8px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+.cat-details {
+  font-weight: 700;
+  margin: 6px 0;
+  color: #5a5551;
+  text-align: center;
+}
+
+.cat-details-values {
+  font-weight: 600;
+  color:#5a5551;
+  text-align: center;
+}
+
+
+/*==== test html for page 1 (cat homepage)======*/
+
+/*
+<div className="page">
+
+  <div className="list">
+     Repeat this block for each cat 
+    <section className="cat-box">
+      <div className="cat-info">
+        <img className="cat-image-small" src="/cats/scratchy.jpg" alt="Cat image" />
+        <div className="cats-name">"Scratchy"</div>
+      </div>
+
+      <div className="cat-buttons-layout-page-1">
+        <button className='button'>More info</button>
+        <button className='button'>Adopt</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div className="page">
+
+
+  <div className="list">
+     Repeat this block for each cat 
+    <section className="cat-box">
+      <div className="cat-info">
+        <img className="cat-image-small" src="/cats/scratchy.jpg" alt="Cat image" />
+        <div className="cats-name">"Scratchy"</div>
+      </div>
+
+      <div className="cat-buttons-layout-page-1">
+        <button className='button'>More info</button>
+        <button className='button'>Adopt</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+*/
+
+/* ==== test html for page 2 (cat deteails)======
+
+<div className="page cat-details-page">
+  <img className="cat-details-image" src="/cats/x.jpg" alt="Cat details image" />
+  <h1 className="cats-name-big">"scratchy"</h1>
+  
+  <button>Adopt</button>
+
+  <div className="cat-details-box">
+    <div className="cat-details">Weight: <span className="cat-details-value">"kg"</span></div>
+    <div className="cat-details">Breed: <span className="cat-details-value">"lghlkjsgfe"</span></div>
+    <div className="cat-details">Temperament: <span className="cat-details-value">";lkhsdf, skdfjgh"</span></div>
+    <div className="cat-details">Dog-friendly: <span className="cat-details-value">"yup"</span></div>
+  </div>
+</div>
+*/
