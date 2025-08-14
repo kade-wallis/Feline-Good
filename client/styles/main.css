@@ -4,3 +4,125 @@
 @tailwind utilities;
 */
 
+/* ====== Common ====== */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+  background: #f7f7f7;
+}
+
+.title {            /* “Feline at Home (title)” or “Cats Name (title)” */
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 8px 0 28px;
+}
+
+/* Simple button styles */
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #222;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.button:hover { background: #f0f0f0; }
+
+.more-info-button { /* “More info (button)” */
+  /* same as .button, class name is for clarity */
+}
+.adopt-button {     /* “Adopt (button)” */
+  background: #2b7cff;
+  color: #fff;
+  border-color: #2b7cff;
+}
+.adopt-button:hover { background: #1e63d6; }
+
+/* ====== PAGE 1: Home list ====== */
+.list {               /* holds all cat rows */
+  display: grid;
+  gap: 16px;
+}
+
+.cat-row {            /* the boxed row in your sketch */
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  padding: 18px;
+}
+
+.cat-row-inner {      /* layout: left (image+name) | right (buttons) */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+/* left side: image + name */
+.cat-left {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.cat-image {          /* “Cat image” (small) */
+  width: 100px;
+  height: 100px;
+  border: 1px solid #111;
+  background: #e6eef8;     /* fallback if no img */
+  object-fit: cover;
+}
+
+.cats-name {          /* “Cats name” */
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* right side: stacked buttons */
+.cat-buttons {
+  display: grid;
+  gap: 10px;
+  min-width: 200px;
+}
+
+/* ====== PAGE 2: Cat details ====== */
+.cat-details-page {   /* wrapper for details page */
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.cat-image-big {      /* big “Cat image” */
+  width: min(560px, 100%);
+  aspect-ratio: 4/3;
+  border: 1px solid #111;
+  background: #e6eef8;
+  object-fit: cover;
+}
+
+.specs-box {          /* box with Weight/Breed/Temperament/Dog-friendly */
+  width: min(560px, 100%);
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.spec-line {          /* each line in the specs box */
+  font-weight: 700;
+  margin: 6px 0;
+}
+.spec-value {         /* the quoted value part */
+  font-weight: 600;
+  color: #555;
+}
+
+/* ====== Small screens ====== */
+@media (max-width: 640px) {
+  .cat-row-inner { grid-template-columns: 1fr; }
+  .cat-buttons { grid-template-columns: 1fr 1fr; }
+}
