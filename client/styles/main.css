@@ -5,124 +5,206 @@
 */
 
 /* ====== Common ====== */
+/* Import the Pacifico font from Google Fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');  not used, funny looking?*/
+
+/* fill entire background if needed */
+.background {
+  margin: 0 auto;
+  padding: 24px 16px;
+  background: #dee1f1;
+}
+
 .page {
   max-width: 900px;
   margin: 0 auto;
   padding: 24px 16px;
   font-family: Arial, Helvetica, sans-serif;
-  color: #111;
-  background: #f7f7f7;
+  background: #dee1f1;
 }
 
-.title {            /* “Feline at Home (title)” or “Cats Name (title)” */
+.title {  
+  font-family: sans-serif Verdana; 
   text-align: center;
   font-size: 36px;
   font-weight: 800;
   margin: 8px 0 28px;
+  color: #242636;
+}
+.cats-name-big {  
+  font-family: sans-serif Verdana; 
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 8px 0 28px;
+  color: #242636;
 }
 
-/* Simple button styles */
+/* button set as class not global, */
 .button {
   display: inline-block;
-  padding: 10px 16px;
-  border: 1px solid #222;
-  background: #fff;
+  padding: 10px 18px;
+  border: none;
+  background: linear-gradient(135deg, #5f85b2, #4a6fa5);
   cursor: pointer;
   font-weight: 600;
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 200ms ease;
 }
-.button:hover { background: #f0f0f0; }
-
-.more-info-button { /* “More info (button)” */
-  /* same as .button, class name is for clarity */
+.button:hover {
+  background: linear-gradient(135deg, #4a6fa5, #3c5b88); 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+  transform: translateY(-2px); 
 }
-.adopt-button {     /* “Adopt (button)” */
-  background: #2b7cff;
-  color: #fff;
-  border-color: #2b7cff;
+.button:active {
+  transform: translateY(0); 
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-.adopt-button:hover { background: #1e63d6; }
 
 /* ====== PAGE 1: Home list ====== */
-.list {               /* holds all cat rows */
+/* used for alignment, used with div tag, see page 1 example below*/
+.list {
   display: grid;
   gap: 16px;
 }
 
-.cat-row {            /* the boxed row in your sketch */
-  background: #fff;
-  border: 1px solid #cfcfcf;
+/* 2 columns: left = image+name stacked, right = buttons, used with section tag, see page 1 example below*/
+.cat-box {
+  background: #ffffff;
+  /* border: 1px solid #f2b179; */
   padding: 18px;
-}
-
-.cat-row-inner {      /* layout: left (image+name) | right (buttons) */
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 24px;
-}
-
-/* left side: image + name */
-.cat-left {
-  display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: auto auto;
   align-items: center;
   gap: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
 }
 
-.cat-image {          /* “Cat image” (small) */
+  
+/* cat image small + name in one column, used with div tag, see page 1 example below */
+.cat-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.cat-image-small {
   width: 100px;
   height: 100px;
-  border: 1px solid #111;
-  background: #e6eef8;     /* fallback if no img */
   object-fit: cover;
 }
 
-.cats-name {          /* “Cats name” */
+.cats-name-small {
   font-weight: 800;
   font-size: 18px;
+  margin-top: 8px;
+  text-align: center;
+  color: #242636; 
 }
 
-/* right side: stacked buttons */
-.cat-buttons {
+/* buttons layout - used with div tag, see page 1 example below */
+.cat-buttons-layout-page-1 {
   display: grid;
   gap: 10px;
-  min-width: 200px;
 }
 
 /* ====== PAGE 2: Cat details ====== */
-.cat-details-page {   /* wrapper for details page */
+/* */
+.cat-details-page {
   display: grid;
   justify-items: center;
   gap: 16px;
 }
 
-.cat-image-big {      /* big “Cat image” */
+.cat-details-image {
   width: min(560px, 100%);
   aspect-ratio: 4/3;
-  border: 1px solid #111;
-  background: #e6eef8;
   object-fit: cover;
 }
 
-.specs-box {          /* box with Weight/Breed/Temperament/Dog-friendly */
+.cat-details-box {
   width: min(560px, 100%);
-  background: #fff;
-  border: 1px solid #cfcfcf;
+  background: #ffffff;
+  /* border: 1px solid #f2b179; */
   padding: 16px;
   margin-top: 8px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
 }
 
-.spec-line {          /* each line in the specs box */
+.cat-details {
   font-weight: 700;
   margin: 6px 0;
-}
-.spec-value {         /* the quoted value part */
-  font-weight: 600;
-  color: #555;
+  color: #5a5551;
+  text-align: center;
 }
 
-/* ====== Small screens ====== */
-@media (max-width: 640px) {
-  .cat-row-inner { grid-template-columns: 1fr; }
-  .cat-buttons { grid-template-columns: 1fr 1fr; }
+.cat-details-values {
+  font-weight: 600;
+  color:#5a5551;
+  text-align: center;
 }
+
+
+/*==== test html for page 1 (cat homepage)======*/
+
+/*
+<div className="page">
+
+  <div className="list">
+     Repeat this block for each cat 
+    <section className="cat-box">
+      <div className="cat-info">
+        <img className="cat-image-small" src="/cats/scratchy.jpg" alt="Cat image" />
+        <div className="cats-name">"Scratchy"</div>
+      </div>
+
+      <div className="cat-buttons-layout-page-1">
+        <button className='button'>More info</button>
+        <button className='button'>Adopt</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div className="page">
+
+
+  <div className="list">
+     Repeat this block for each cat 
+    <section className="cat-box">
+      <div className="cat-info">
+        <img className="cat-image-small" src="/cats/scratchy.jpg" alt="Cat image" />
+        <div className="cats-name">"Scratchy"</div>
+      </div>
+
+      <div className="cat-buttons-layout-page-1">
+        <button className='button'>More info</button>
+        <button className='button'>Adopt</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+*/
+
+/* ==== test html for page 2 (cat deteails)======
+
+<div className="page cat-details-page">
+  <img className="cat-details-image" src="/cats/x.jpg" alt="Cat details image" />
+  <h1 className="cats-name-big">"scratchy"</h1>
+  
+  <button>Adopt</button>
+
+  <div className="cat-details-box">
+    <div className="cat-details">Weight: <span className="cat-details-value">"kg"</span></div>
+    <div className="cat-details">Breed: <span className="cat-details-value">"lghlkjsgfe"</span></div>
+    <div className="cat-details">Temperament: <span className="cat-details-value">";lkhsdf, skdfjgh"</span></div>
+    <div className="cat-details">Dog-friendly: <span className="cat-details-value">"yup"</span></div>
+  </div>
+</div>
+*/
