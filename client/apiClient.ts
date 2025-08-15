@@ -23,3 +23,8 @@ export function adoptCat(catId: string): void {
   const allCats = await getAllCats()
   return allCats.filter(cat => !adoptCatIds.has(cat.id))
 }
+
+export async function getOneCat(id: string) {
+  const res = await request.get(`${rootURL}/cats/id/${id}`)
+  return res.body as Cat
+}

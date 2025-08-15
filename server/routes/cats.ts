@@ -1,18 +1,24 @@
 import express from 'express'
 import request from 'superagent'
 import 'dotenv/config'
-import { getCatById } from '../../store.ts'
+// import { getCatById } from '../../store.ts'
+import { Cat } from '../../client/Models/Cats.ts'
 
 const router = express.Router()
 
-router.get('/', async (req, res) => {
-  console.log('this is working')
-  try {
-    const response = await request
+async function apiResults() { 
+  const response = await request
     .get('https://api.thecatapi.com/v1/images/search?size=med&mime_types=jpg&format=json&has_breeds=true&order=RANDOM&page=0&limit=10')
     .set('x-api-key', `${process.env.CATSDB_API_TOKEN}`)
+    return response.body
+}
 
-    res.json(response.body)
+let catsData: Cat[]
+apiResults() .then (results=>{catsData=results}) .catch (err=>console.log(err.message))
+
+router.get('/', async (req, res) => {
+  try {
+     res.json(catsData)
   } catch (err) {
     if (err instanceof Error) {
       res.status(500).send((err as Error).message)
@@ -22,11 +28,12 @@ router.get('/', async (req, res) => {
   }
 })
 
-router.get('/:id', async (req, res) => {
-  try {
-    const id = Number(req.params.id)
-    const catId = await getCatById(id)
-    res.json(catId)
+router.get('/id/:id', async (req, res) => {
+  try { 
+    const id = String(req.params.id)
+    const oneCat = catsData.find((cat: { id: string }) => cat.id === id)
+    console.log(catsData)
+    res.json(oneCat)
   } catch (error: unknown) {
     res.sendStatus(404)
   }

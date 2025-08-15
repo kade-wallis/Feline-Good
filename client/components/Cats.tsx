@@ -46,8 +46,7 @@ const handleAdopt = async (catId: string) => {
             <p className="cats-name-small">{cat.breeds[0]?.id}</p>
           </div>
           <div className="cat-buttons-layout-page-1">
-            {/* <p> Breed: {cat.breeds[0]?.name}</p>
-            <p> Weight: {cat.breeds[0]?.weight.metric} kg</p> */}
+            <p> ID: {cat.id}</p>
             <Link to={`cats/${cat.id}`} className="button">More Info</Link>
             <button 
             className="button"
