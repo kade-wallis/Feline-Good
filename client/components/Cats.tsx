@@ -1,14 +1,27 @@
 // import { useState } from 'react'
 // import { getGreeting } from '../apiClient.ts'
 // import { error } from 'node:console'
-import { useQuery } from '@tanstack/react-query'
-import { getAllCats } from '../apiClient.ts'
+import { useQuery, useQueryClient  } from '@tanstack/react-query'
+import { getAvailableCats, adoptCat } from '../apiClient.ts'
+import { Link } from 'react-router' //-dom ??
 
 export default function Cats() {
   const { data: cats, isPending, error } = useQuery({ 
     queryKey: ['cats'],
-    queryFn: () => getAllCats(),
+    queryFn: () => getAvailableCats(),
   })
+
+const queryClient = useQueryClient()
+
+const handleAdopt = async (catId: string) => {
+  try{
+  adoptCat(catId)
+  queryClient.invalidateQueries({ queryKey: ['cats']})
+  }
+  catch (err) {
+    console.error('fail  to adopt :(')
+  }
+}
 
   if (isPending) { 
     return <span>Loading...</span>
@@ -20,25 +33,30 @@ export default function Cats() {
 
   return (
     <>
-      <ul className="list">
-        <div className="cat-info"> 
+      <div className="list">
+        {cats?.map((cat) => (
+        <div className="cat-box" key={cat.id}> 
           {/* {
           // constructor(parameters) {
             
           // }
         } */}
-        {cats?.map((cat) => (
-          <li className="cat-box" key={cat.id}>
+          <div className="cat-info">
             <img className="cat-image-small" src={`https://cdn2.thecatapi.com/images/${cat.breeds[0]?.reference_image_id}.jpg`} alt='cat' />
-            <p> ID: {cat.id}</p>
-            <p> Breed: {cat.breeds[0]?.name}</p>
-            <p> Weight: {cat.breeds[0]?.weight.metric} kg</p>
-
-          </li>
-        ))} 
-        <button></button>
+            <p className="cats-name-small">{cat.breeds[0]?.id}</p>
+          </div>
+          <div className="cat-buttons-layout-page-1">
+            {/* <p> Breed: {cat.breeds[0]?.name}</p>
+            <p> Weight: {cat.breeds[0]?.weight.metric} kg</p> */}
+            <Link to={`cats/${cat.id}`} className="button">More Info</Link>
+            <button 
+            className="button"
+            onClick = {() => handleAdopt(cat.id)}
+            >Adopt Me!</button>
+          </div>
         </div>
-      </ul>
+        ))}
+      </div>
     </>
   )
 }

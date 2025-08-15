@@ -8,7 +8,18 @@ const rootURL = new URL(`/api/v1`, document.baseURI)
 //   return res.body.greeting as string
 // }
 
-export async function getAllCats(): Promise<Cat[]> {
+export async function getAllCats() {
   const res = await request.get(`${rootURL}/cats`)
   return res.body as Cat[]
+}
+
+const adoptCatIds = new Set<string>()
+
+export function adoptCat(catId: string): void {
+  adoptCatIds.add(catId)
+}
+
+  export async function getAvailableCats(): Promise<Cat[]> {
+  const allCats = await getAllCats()
+  return allCats.filter(cat => !adoptCatIds.has(cat.id))
 }
