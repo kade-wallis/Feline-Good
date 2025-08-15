@@ -3,7 +3,7 @@
 // import { error } from 'node:console'
 import { useQuery, useQueryClient  } from '@tanstack/react-query'
 import { getAvailableCats, adoptCat } from '../apiClient.ts'
-import { Link } from 'react-router' //-dom ??
+// import { Link } from 'react-router' //-dom ??
 
 export default function Cats() {
   const { data: cats, isPending, error } = useQuery({ 
@@ -19,7 +19,7 @@ const handleAdopt = async (catId: string) => {
   queryClient.invalidateQueries({ queryKey: ['cats']})
   }
   catch (err) {
-    console.error('fail  to adopt :(')
+    console.error('failed to adopt :(')
   }
 }
 
@@ -33,6 +33,7 @@ const handleAdopt = async (catId: string) => {
 
   return (
     <>
+    <div className="page">
       <div className="list">
         {cats?.map((cat) => (
         <div className="cat-box" key={cat.id}> 
@@ -47,7 +48,8 @@ const handleAdopt = async (catId: string) => {
           </div>
           <div className="cat-buttons-layout-page-1">
             <p> ID: {cat.id}</p>
-            <Link to={`cats/${cat.id}`} className="button">More Info</Link>
+            {/* <Link to={`cats/${cat.id}`} className="button">More Info</Link> */}
+            <button onClick={() => window.location.href= `cats/${cat.id}`} className="button">More Info</button>
             <button 
             className="button"
             onClick = {() => handleAdopt(cat.id)}
@@ -56,6 +58,7 @@ const handleAdopt = async (catId: string) => {
         </div>
         ))}
       </div>
+    </div>
     </>
   )
 }
