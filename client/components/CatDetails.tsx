@@ -20,11 +20,11 @@ function CatDetails (){
   return (
     <>
     <div className="page cat-details-page">
-    <img className="cat-details-image" src={`https://cdn2.thecatapi.com/images/${cat.breeds[0]?.reference_image_id}.jpg`} alt='cat' />
-    <h1 className="cats-name-big"> Breed: {cat.breeds[0]?.name}</h1>
-
     <div className="cat-details-box">
-    <div className="cat-details"><p> Height: {cat.height}cm</p>
+    <img className="cat-details-image" src={`https://cdn2.thecatapi.com/images/${cat.breeds[0]?.reference_image_id}.jpg`} alt='cat' />
+    <h1 className="cats-name-big">{cat.breeds[0]?.id}</h1>
+    <div className="cat-details"><p> Breed: {cat.breeds[0]?.name}</p>
+    <p> Height: {cat.height}cm</p>
     <p> Weight: {cat.breeds[0]?.weight.metric}kg</p>
     <p> Country of Origin: {cat.breeds[0]?.origin} </p>
     <p> {cat.breeds[0]?.description} </p>
@@ -36,9 +36,9 @@ function CatDetails (){
     <p> Stranger friendly: {cat.breeds[0]?.stranger_friendly}/10 </p>
     <p> Energy level: {cat.breeds[0]?.energy_level}/10 </p>
     <p> Hypoallergenic: {cat.breeds[0]?.hypoallergenic}/10 </p>
+    {/* <button className="button" onClick = {() => handleAdopt(cat.id)}>Adopt Me!</button> */}
     </div>
     </div>
-    <button className="button">Adopt</button>
     {/*
     cfa_url:            string;
     vetstreet_url:      string;
