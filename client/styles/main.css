@@ -24,7 +24,7 @@
 }
 
 .title {  
-  font-family: sans-serif Verdana; 
+  font-family: "Borel", cursive;
   text-align: center;
   font-size: 36px;
   font-weight: 800;
@@ -32,6 +32,7 @@
   color: #242636;
 }
 .cats-name-big {  
+  text-transform: capitalize;
   font-family: sans-serif Verdana; 
   text-align: center;
   font-size: 36px;
@@ -82,7 +83,6 @@
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
 }
-
   
 /* cat image small + name in one column, used with div tag, see page 1 example below */
 .cat-info {
@@ -91,7 +91,6 @@
   align-items: center;
 }
 
-
 .cat-image-small {
   width: 100px;
   height: 100px;
@@ -99,6 +98,7 @@
 }
 
 .cats-name-small {
+  text-transform: capitalize;
   font-weight: 800;
   font-size: 18px;
   margin-top: 8px;
